@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SmartAttendance | Intelligent Campus Hub</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0f4ff 0%, #e6edfc 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    /* main app container */
+    .app-wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    /* header */
+    .smart-header {
+      background: #0f172a;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 3px solid #3b82f6;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand i {
+      font-size: 2rem;
+      color: #60a5fa;
+    }
+    .brand h1 {
+      color: white;
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: -0.3px;
+    }
+    .brand span {
+      background: #3b82f6;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      margin-left: 8px;
+      font-weight: 500;
+    }
+    .user-session {
+      background: #1e293b;
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+    .user-session i {
+      font-size: 1.2rem;
+      color: #93c5fd;
+    }
+    .logout-btn {
+      background: #334155;
+      border: none;
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .logout-btn:hover {
+      background: #ef4444;
+      transform: scale(0.96);
+    }
+
+    /* main content */
+    .main-panel {
+      padding: 2rem;
+    }
+
+    /* login card */
+    .login-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 70vh;
+    }
+    .login-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 20px 35px -8px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    .login-card h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+    .role-selector {
+      display: flex;
+      gap: 1rem;
+      margin: 1.8rem 0;
+      flex-wrap: wrap;
+    }
+    .role-option {
+      flex: 1;
+      background: #f1f5f9;
+      border: 2px solid #e2e8f0;
+      padding: 0.9rem;
+      border-radius: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .role-option.active {
+      background: #3b82f6;
+      border-color: #3b82f6;
+      color: white;
+      box-shadow: 0 8px 14px -6px #3b82f680;
+    }
+    .demo-hint {
+      font-size: 0.8rem;
+      background: #eef2ff;
+      padding: 0.7rem;
+      border-radius: 1rem;
+      margin: 1rem 0;
+      color: #1e40af;
+    }
+    .login-action-btn {
+      background: #0f172a;
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      color: white;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    /* dashboard style */
+    .dashboard {
+      animation: fadeSlide 0.35s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(12px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .dashboard-header {
+      margin-bottom: 1.8rem;
+    }
+    .dashboard-header h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, #1e293b, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2rem;
+    }
+    .card-modern {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.4rem;
+      box-shadow: 0 12px 24px -12px rgba(0,0,0,0.08);
+      transition: all 0.2s;
+      border: 1px solid rgba(59,130,246,0.15);
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid #3b82f6;
+      padding-left: 12px;
+      color: #0f172a;
+    }
+    .attendance-table-responsive {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px 8px;
+      text-align: left;
+      border-bottom: 1px solid #eef2ff;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+    }
+    .badge-status {
+      background: #e2e8f0;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-present { background: #d1fae5; color: #065f46; }
+    .badge-absent { background: #fee2e2; color: #991b1b; }
+    button.small-action {
+      background: #eef2ff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    button.primary-solid {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 1rem;
+      border: 1px solid #cbd5e1;
+      margin: 0.5rem 0;
+      font-family: inherit;
+    }
+    .material-list {
+      list-style: none;
+    }
+    .material-list li {
+      background: #f8fafc;
+      margin: 0.6rem 0;
+      padding: 0.6rem;
+      border-radius: 1rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .notification-area {
+      background: #fefce8;
+      border-radius: 1rem;
+      padding: 0.8rem;
+      margin-top: 1rem;
+    }
+    footer {
+      background: #f1f5f9;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.75rem;
+      color: #475569;
+    }
+    @media (max-width: 680px) {
+      .main-panel { padding: 1rem; }
+      .smart-header { padding: 0.8rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-wrapper" id="appRoot">
+  <div class="smart-header">
+    <div class="brand">
+      <i class="fas fa-chalkboard-user"></i>
+      <h1>SmartAttendance<span>v2.0</span></h1>
+    </div>
+    <div class="user-session" id="topUserBar">
+      <i class="fas fa-circle-user"></i>
+      <span id="loggedUserName">Not signed in</span>
+      <button id="globalLogoutBtn" class="logout-btn" style="display: none;">Logout</button>
+    </div>
+  </div>
+  <div class="main-panel" id="dynamicPanel"></div>
+  <footer>⚡ Real-time mock data | Role: Student (Mark view/leave) | Teacher (Mark attendance/upload) | Admin (Approve leaves & reports)</footer>
+</div>
+
+<script>
+  // ========================= MOCK DATABASE (No backend) =========================
+  let studentsDB = [
+    { id: "STU1001", name: "Olivia Rodriguez", class: "CS-A", email: "olivia@edu.com", attendance: { "2025-04-10":"Present","2025-04-11":"Present","2025-04-12":"Absent","2025-04-14":"Present","2025-04-15":"Present" } },
+    { id: "STU1002", name: "Jay Soni", class: "CS-A", email: "jay@edu.com", attendance: { "2025-04-10":"Present","2025-04-11":"Absent","2025-04-12":"Present","2025-04-14":"Present","2025-04-15":"Absent" } },
+    { id: "STU1003", name: "Maya Kapoor", class: "CS-A", email: "maya@edu.com", attendance: { "2025-04-10":"Present","2025-04-11":"Present","2025-04-12":"Present","2025-04-14":"Absent","2025-04-15":"Present" } }
+  ];
+  
+  let teacherData = {
+    id: "TCH2025",
+    name: "Prof. David Kim",
+    subject: "Full Stack Development",
+    assignedClass: "CS-A"
+  };
+  
+  let adminData = { id: "ADMIN001", name: "Super Admin" };
+  
+  // Study materials (notes/books)
+  let studyMaterials = [
+    { id: "MAT01", title: "📘 React Handbook", type: "Notes", uploadedBy: "Teacher" },
+    { id: "MAT02", title: "📗 Node.js Complete Guide", type: "Ebook", uploadedBy: "Teacher" },
+    { id: "MAT03", title: "🎨 UI/UX Design Principles", type: "Slides", uploadedBy: "Teacher" }
+  ];
+  
+  // Notifications system
+  let notifications = [
+    { id: "NOTIF1", message: "📢 Attendance for 15th April marked! Check your status.", target: "student", timestamp: "2025-04-15" },
+    { id: "NOTIF2", message: "📚 New study material uploaded: React Hooks Deep Dive", target: "all", timestamp: "2025-04-14" }
+  ];
+  
+  // Leave requests (student -> admin)
+  let leaveRequests = [
+    { id: "LV001", studentId: "STU1001", studentName: "Olivia Rodriguez", reason: "Medical appointment", dateFrom: "2025-04-16", status: "Pending" },
+    { id: "LV002", studentId: "STU1002", studentName: "Jay Soni", reason: "Family function", dateFrom: "2025-04-17", status: "Pending" }
+  ];
+  
+  // Class timetable
+  const classTimetable = [
+    { day: "Monday", time: "09:30 - 11:00", subject: "Web Dev", teacher: "Prof. David" },
+    { day: "Tuesday", time: "11:00 - 12:30", subject: "Database", teacher: "Dr. Emily" },
+    { day: "Wednesday", time: "09:30 - 11:00", subject: "React & APIs", teacher: "Prof. David" },
+    { day: "Thursday", time: "13:00 - 14:30", subject: "Project Lab", teacher: "Prof. David" },
+    { day: "Friday", time: "10:00 - 11:30", subject: "Career Prep", teacher: "Mentor" }
+  ];
+  
+  // current global user state
+  let currentUser = null;   // { role, id, name, ...extra}
+  
+  // Helper: get student obj
+  function getStudentById(id) { return studentsDB.find(s => s.id === id); }
+  
+  // ========== RENDER LOGIN ==========
+  function renderLogin() {
+    const panel = document.getElementById("dynamicPanel");
+    panel.innerHTML = `
+      <div class="login-section">
+        <div class="login-card">
+          <i class="fas fa-id-card" style="font-size: 2.5rem; color:#3b82f6;"></i>
+          <h2>Access Portal</h2>
+          <p style="margin-bottom: 1rem;">Select your role to continue</p>
+          <div class="role-selector" id="roleSelector">
+            <div class="role-option" data-role="student"><i class="fas fa-user-graduate"></i> Student</div>
+            <div class="role-option" data-role="teacher"><i class="fas fa-chalkboard"></i> Teacher</div>
+            <div class="role-option" data-role="admin"><i class="fas fa-user-cog"></i> Admin</div>
+          </div>
+          <div class="demo-hint" id="demoHintMsg">✨ Demo: Student (Olivia) | Teacher (Prof. David) | Admin (Full control)</div>
+          <button class="login-action-btn" id="confirmLoginBtn"><i class="fas fa-arrow-right-to-bracket"></i> Login & Continue</button>
+        </div>
+      </div>
+    `;
+    let selectedRole = "student";
+    const roleOptions = document.querySelectorAll(".role-option");
+    const hintDiv = document.getElementById("demoHintMsg");
+    roleOptions.forEach(opt => {
+      opt.addEventListener("click", () => {
+        roleOptions.forEach(o => o.classList.remove("active"));
+        opt.classList.add("active");
+        selectedRole = opt.getAttribute("data-role");
+        if(selectedRole === "student") hintDiv.innerHTML = "👩‍🎓 Student login: Olivia Rodriguez (view attendance, timetable, leave)";
+        else if(selectedRole === "teacher") hintDiv.innerHTML = "👨‍🏫 Teacher login: Prof. David Kim → Mark attendance, upload notes, send alerts";
+        else hintDiv.innerHTML = "👑 Admin login: Manage leaves, view reports, oversee attendance";
+      });
+    });
+    document.querySelector(".role-option[data-role='student']").classList.add("active");
+    document.getElementById("confirmLoginBtn").addEventListener("click", () => {
+      if(selectedRole === "student") {
+        const demoStudent = studentsDB[0];
+        currentUser = { role: "student", id: demoStudent.id, name: demoStudent.name, class: demoStudent.class, dataRef: demoStudent };
+      } else if(selectedRole === "teacher") {
+        currentUser = { role: "teacher", id: teacherData.id, name: teacherData.name, subject: teacherData.subject, assignedClass: teacherData.assignedClass };
+      } else if(selectedRole === "admin") {
+        currentUser = { role: "admin", id: adminData.id, name: adminData.name };
+      }
+      updateUIAfterLogin();
+    });
+  }
+  
+  function updateUIAfterLogin() {
+    if(!currentUser) return;
+    document.getElementById("loggedUserName").innerText = `${currentUser.name} (${currentUser.role})`;
+    const logoutBtn = document.getElementById("globalLogoutBtn");
+    logoutBtn.style.display = "inline-block";
+    logoutBtn.onclick = () => {
+      currentUser = null;
+      renderLogin();
+      document.getElementById("loggedUserName").innerText = "Not signed in";
+      logoutBtn.style.display = "none";
+    };
+    renderDashboardByRole();
+  }
+  
+  function renderDashboardByRole() {
+    const panel = document.getElementById("dynamicPanel");
+    if(currentUser.role === "student") renderStudentPanel(panel);
+    else if(currentUser.role === "teacher") renderTeacherPanel(panel);
+    else if(currentUser.role === "admin") renderAdminPanel(panel);
+  }
+  
+  // ==================== STUDENT DASHBOARD (clear, interactive) ====================
+  function renderStudentPanel(container) {
+    const student = currentUser.dataRef;
+    const attRecords = student.attendance;
+    const attendanceList = Object.entries(attRecords).map(([date, stat]) => ({ date, status: stat }));
+    const totalDays = Object.keys(attRecords).length;
+    const presentCount = Object.values(attRecords).filter(v => v === "Present").length;
+    const percent = totalDays ? ((presentCount/totalDays)*100).toFixed(1) : 0;
+    
+    const studentMaterials = studyMaterials;
+    const myNotifications = notifications.filter(n => n.target === "student" || n.target === "all");
+    
+    // leave submit
+    const submitLeave = (e) => {
+      e.preventDefault();
+      const reason = document.getElementById("leaveReasonText").value;
+      if(!reason.trim()) { alert("Please describe reason"); return; }
+      const newLeave = {
+        id: "LV"+Date.now(),
+        studentId: student.id,
+        studentName: student.name,
+        reason: reason,
+        dateFrom: new Date().toISOString().slice(0,10),
+        status: "Pending"
+      };
+      leaveRequests.push(newLeave);
+      alert("✅ Leave request submitted! Admin will review.");
+      renderStudentPanel(container);
+    };
+    
+    container.innerHTML = `
+      <div class="dashboard">
+        <div class="dashboard-header"><h2><i class="fas fa-id-card"></i> Student Dashboard · ${student.name}</h2></div>
+        <div class="grid-2col">
+          <div class="card-modern"><div class="card-title"><i class="fas fa-chart-simple"></i> Attendance Summary</div><div style="font-size:2rem; font-weight:800;">${presentCount}/${totalDays}</div><div style="background:#e2e8f0; border-radius:20px; margin:10px 0;"><div style="width:${percent}%; background:#3b82f6; border-radius:20px; text-align:center; color:white; padding:2px;">${percent}%</div></div><div class="attendance-table-responsive"><table><tr><th>Date</th><th>Status</th></tr>${attendanceList.slice(0,6).map(rec => `<tr><td>${rec.date}</td><td><span class="badge-status ${rec.status === 'Present' ? 'badge-present' : 'badge-absent'}">${rec.status}</span></td></tr>`).join('')}</table></div></div>
+          
+          <div class="card-modern"><div class="card-title"><i class="fas fa-calendar-week"></i> Class Schedule</div><ul style="list-style:none;">${classTimetable.slice(0,4).map(s => `<li><i class="far fa-clock"></i> <strong>${s.day}</strong> ${s.subject} (${s.time})</li>`).join('')}</ul><button class="small-action" id="fullTimetableBtn"><i class="fas fa-expand"></i> Full Timetable</button></div>
+          
+          <div class="card-modern"><div class="card-title"><i class="fas fa-book"></i> Study Material</div><ul class="material-list">${studentMaterials.map(m => `<li><span><i class="fas fa-file-alt"></i> ${m.title}</span><span class="badge-status">${m.type}</span></li>`).join('')}</ul><button class="small-action" id="refreshMaterialBtn">🔄 Refresh</button></div>
+          
+          <div class="card-modern"><div class="card-title"><i class="fas fa-envelope-open-text"></i> Leave Application</div><form id="leaveFormStud"><textarea id="leaveReasonText" rows="2" placeholder="Write leave reason..."></textarea><button type="submit" class="primary-solid">Submit Leave Request</button></form><div class="notification-area"><i class="fas fa-bell"></i> <strong>Latest Alerts</strong><br>${myNotifications.slice(-2).map(n => `📌 ${n.message}`).join('<br>') || "No new notifications"}</div></div>
+        </div>
+      </div>
+    `;
+    document.getElementById("leaveFormStud")?.addEventListener("submit", submitLeave);
+    document.getElementById("fullTimetableBtn")?.addEventListener("click", () => {
+      let full = "📅 WEEKLY TIMETABLE\n" + classTimetable.map(t => `${t.day} ${t.time} → ${t.subject} (${t.teacher})`).join("\n");
+      alert(full);
+    });
+    document.getElementById("refreshMaterialBtn")?.addEventListener("click", () => alert("📚 Materials up to date (demo sync)"));
+  }
+  
+  // ==================== TEACHER PANEL (Mark attendance, upload, notification) ====================
+  function renderTeacherPanel(container) {
+    const teacher = currentUser;
+    const classStudents = studentsDB.filter(s => s.class === teacher.assignedClass);
+    const todayDate = new Date().toISOString().slice(0,10);
+    
+    const markAttendanceHandler = () => {
+      const selects = document.querySelectorAll(".mark-attend-select");
+      selects.forEach(select => {
+        const studentId = select.getAttribute("data-sid");
+        const newStatus = select.value;
+        const student = studentsDB.find(s => s.id === studentId);
+        if(student) student.attendance[todayDate] = newStatus;
+      });
+      alert(`✅ Attendance for ${todayDate} marked successfully.`);
+      renderTeacherPanel(container);
+    };
+    
+    const uploadMaterialHandler = () => {
+      const title = document.getElementById("materialTitleInput").value;
+      if(title.trim()) {
+        studyMaterials.unshift({ id: "MAT"+Date.now(), title: title, type: "Notes", uploadedBy: "Teacher" });
+        alert("📂 Material uploaded!");
+        renderTeacherPanel(container);
+      } else alert("Enter title");
+    };
+    
+    const sendNotificationHandler = () => {
+      const msg = document.getElementById("notifMsgInput").value;
+      if(msg.trim()) {
+        notifications.push({ id: "NOTIF"+Date.now(), message: msg, target: "student", timestamp: todayDate });
+        alert("🔔 Notification sent to students!");
+        renderTeacherPanel(container);
+      } else alert("Write message");
+    };
+    
+    container.innerHTML = `
+      <div class="dashboard">
+        <div class="dashboard-header"><h2><i class="fas fa-chalkboard-user"></i> Teacher Panel · ${teacher.name} (${teacher.subject})</h2></div>
+        <div class="grid-2col">
+          <div class="card-modern"><div class="card-title"><i class="fas fa-users"></i> Mark Attendance · ${teacher.assignedClass}</div><div class="attendance-table-responsive"><table><tr><th>Student</th><th>Status (${todayDate})</th></tr>${classStudents.map(s => `<tr><td>${s.name}</td><td><select class="mark-attend-select" data-sid="${s.id}"><option ${s.attendance[todayDate] === 'Present' ? 'selected' : ''}>Present</option><option ${s.attendance[todayDate] === 'Absent' ? 'selected' : ''}>Absent</option></select></td></tr>`).join('')}</table></div><button class="primary-solid" id="submitAttendanceBtn" style="margin-top:1rem;"><i class="fas fa-save"></i> Save Today's Attendance</button></div>
+          
+          <div class="card-modern"><div class="card-title"><i class="fas fa-upload"></i> Upload Study Material</div><input type="text" id="materialTitleInput" placeholder="e.g., MongoDB Crash Course"><button class="primary-solid" id="uploadMaterialBtn">Upload Notes / PDF</button><ul class="material-list" style="margin-top:1rem;">${studyMaterials.slice(0,3).map(m => `<li><i class="fas fa-file"></i> ${m.title}</li>`).join('')}</ul></div>
+          
+          <div class="card-modern"><div class="card-title"><i class="fas fa-bullhorn"></i> Send Alerts / Notifications</div><textarea id="notifMsgInput" rows="2" placeholder="Message for students..."></textarea><button class="primary-solid" id="sendNotifTeacherBtn">Send Notification</button><div class="notification-area"><i class="fas fa-history"></i> Recent alerts: ${notifications.filter(n=>n.target==='student').slice(-1).map(n=>n.message).join('') || 'none'}</div></div>
+          
+          <div class="card-modern"><div class="card-title"><i class="fas fa-chalkboard"></i> Assigned Lectures</div><ul>${classTimetable.filter(t => t.teacher.includes("David")).map(t => `<li>📖 ${t.day} : ${t.subject} (${t.time})</li>`).join('') || "All sessions"}</ul></div>
+        </div>
+      </div>
+    `;
+    document.getElementById("submitAttendanceBtn")?.addEventListener("click", markAttendanceHandler);
+    document.getElementById("uploadMaterialBtn")?.addEventListener("click", uploadMaterialHandler);
+    document.getElementById("sendNotifTeacherBtn")?.addEventListener("click", sendNotificationHandler);
+  }
+  
+  // ==================== ADMIN PANEL (Leave approval, reports, monitoring) ====================
+  function renderAdminPanel(container) {
+    const pendingLeaves = leaveRequests.filter(l => l.status === "Pending");
+    const approveReject = (leaveId, action) => {
+      const leave = leaveRequests.find(l => l.id === leaveId);
+      if(leave) leave.status = action === "approve" ? "Approved" : "Rejected";
+      renderAdminPanel(container);
+    };
+    
+    const generateFullReport = () => {
+      let report = "📊 ATTENDANCE REPORT (All Students)\n";
+      studentsDB.forEach(s => {
+        const total = Object.values(s.attendance).length;
+        const present = Object.values(s.attendance).filter(v => v === "Present").length;
+        const perc = total ? ((present/total)*100).toFixed(0) : 0;
+        report += `👩‍🎓 ${s.name} (${s.id}) : ${present}/${total} (${perc}%)\n`;
+      });
+      alert(report);
+    };
+    
+    container.innerHTML = `
+      <div class="dashboard">
+        <div class="dashboard-header"><h2><i class="fas fa-shield-haltered"></i> Admin Control · ${currentUser.name}</h2><button class="small-action" id="genReportAdminBtn"><i class="fas fa-chart-line"></i> Generate Full Report</button></div>
+        <div class="grid-2col">
+          <div class="card-modern"><div class="card-title"><i class="fas fa-tasks"></i> Leave Requests (${pendingLeaves.length} pending)</div>${pendingLeaves.length === 0 ? "<p>✅ No pending requests</p>" : pendingLeaves.map(l => `<div style="border:1px solid #e2e8f0; border-radius:1rem; padding:0.8rem; margin-bottom:0.8rem;"><b>${l.studentName}</b><br/>📝 ${l.reason}<br/>📅 ${l.dateFrom}<div style="margin-top:0.5rem;"><button class="small-action" data-leaveid="${l.id}" data-act="approve">✅ Approve</button> <button class="small-action" data-leaveid="${l.id}" data-act="reject">❌ Reject</button></div></div>`).join('')}</div>
+          
+          <div class="card-modern"><div class="card-title"><i class="fas fa-eye"></i> Monitor Student Attendance (Recent)</div><div class="attendance-table-responsive"><table><tr><th>Student</th><th>Last 3 attendance records</th></tr>${studentsDB.map(s => `<tr><td>${s.name}</td><td>${Object.entries(s.attendance).slice(-3).map(([d,st]) => `${d.slice(5)}:${st[0]}`).join(', ')}</td></tr>`).join('')}</table></div></div>
+          
+          <div class="card-modern"><div class="card-title"><i class="fas fa-database"></i> System Overview</div><p>👥 Students: ${studentsDB.length} &nbsp;| 👨‍🏫 Teachers: 1</p><p>📚 Materials: ${studyMaterials.length} &nbsp;| 📢 Notifications: ${notifications.length}</p><button class="small-action" id="resetMockBtn">⟳ Reset Demo Data</button></div>
+          
+          <div class="card-modern"><div class="card-title"><i class="fas fa-clipboard-list"></i> Manage Records</div><p>Quick stats: Total leaves submitted: ${leaveRequests.length} | Pending approvals: ${pendingLeaves.length}</p><button class="small-action" id="viewAllLeavesBtn">View All Leaves</button></div>
+        </div>
+      </div>
+    `;
+    
+    document.querySelectorAll("[data-leaveid]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const leaveId = btn.getAttribute("data-leaveid");
+        const action = btn.getAttribute("data-act");
+        approveReject(leaveId, action);
+      });
+    });
+    document.getElementById("genReportAdminBtn")?.addEventListener("click", generateFullReport);
+    document.getElementById("resetMockBtn")?.addEventListener("click", () => { location.reload(); });
+    document.getElementById("viewAllLeavesBtn")?.addEventListener("click", () => {
+      let list = leaveRequests.map(l => `${l.studentName}: ${l.reason} → ${l.status}`).join("\n");
+      alert("All Leaves:\n" + (list || "No leaves"));
+    });
+  }
+  
+  // start
+  renderLogin();
+</script>
+</body>
+</html>
